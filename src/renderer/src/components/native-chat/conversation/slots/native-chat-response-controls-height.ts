@@ -1,7 +1,4 @@
 import type { NativeChatTurnStatus } from '../../../../../../shared/native-chat/transcript/turns/native-chat-turn-status'
-// The latest response draws its actions in a 20px row right under its words, whatever follows it.
-// Where a pointer hovers, earlier ones show theirs over the gap below, taking no height; on touch
-// every response keeps the row.
 
 import {
   type NativeChatRowTypography,
@@ -51,14 +48,13 @@ export function chargeNativeChatResponseControls(
         (status.turnTokens || nativeChatRowContentMetrics(slot.message, typography).textLines > 0)
       ) {
         slot.responseUsage = status
-        slot.estimatedHeight += 16 * (typography?.spacingScale ?? 1)
+        slot.estimatedHeight += 8 * (typography?.spacingScale ?? 1)
       }
     }
     if (
       slot.kind === 'message' &&
       slot.drawsMessage &&
       slot.message.role === 'assistant' &&
-      (slot.responseUsage || slot.latestResponse === true || typography?.noHover === true) &&
       slotHoldsControls(slot, typography)
     ) {
       slot.estimatedHeight = nativeChatRowHeightWithControls(slot.estimatedHeight, typography)

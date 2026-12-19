@@ -1,5 +1,5 @@
 import {
-  hasProjectlessChats,
+  useHasProjectlessChats,
   leaveProjectlessChats
 } from '@/components/floating-terminal/workspace/projectless-chat-view'
 import { useState } from 'react'
@@ -9,7 +9,7 @@ import { isWebClientLocation } from '@/app-shell/platform/web-client-location'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useTranslate } from '@/i18n/use-translate'
-import { useAppStore } from '@/store/index'
+import { useAppStoreKey } from '@/store/use-app-store-keys'
 import { SIDEBAR_NAV_DIMMED_ICON_CLASS_NAME } from './sidebar-nav-controls'
 
 function loadChatActions() {
@@ -19,9 +19,9 @@ function loadChatActions() {
 export function ProjectlessChatButton({ compact = false }: { compact?: boolean }) {
   const t = useTranslate()
   const [busy, setBusy] = useState(false)
-  const ready = useAppStore((s) => !!s.settings)
-  const hasChats = useAppStore(hasProjectlessChats)
-  const showing = useAppStore((s) => s.projectlessChatOpen)
+  const ready = useAppStoreKey('settings', Boolean)
+  const hasChats = useHasProjectlessChats()
+  const showing = useAppStoreKey('projectlessChatOpen')
   if (isWebClientLocation()) {
     return null
   }

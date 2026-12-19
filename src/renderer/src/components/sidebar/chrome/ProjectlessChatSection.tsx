@@ -21,7 +21,7 @@ import { formatUiShortTimeAgo } from '@/i18n/short-time-ago'
 import { cn } from '@/lib/class-names'
 import { useNow } from '@/lib/window-activity/use-now'
 import { useStructuredChatTabNaming } from '@/runtime/native-chat/naming/structured-conversation-name'
-import { useAppStore } from '@/store/index'
+import { useAppStoreFields, useAppStoreKey } from '@/store/use-app-store-keys'
 import { appStoreActions } from '@/store/actions'
 import { useLiveTabLabel } from '@/store/keyed-subscriptions/use-keyed-store-hooks'
 import { defaultAgentChatLabel } from '../../../../../shared/agent-session/conversation-naming/agent-session-chat-label'
@@ -116,7 +116,7 @@ function ChatRow({
       if (
         attempt.current() &&
         setArchived(sessionId, true) &&
-        !useAppStore.getState().closeUnifiedTab(tab.id)
+        !appStoreActions.closeUnifiedTab(tab.id)
       ) {
         setArchived(sessionId, false)
       }
@@ -245,17 +245,33 @@ function LocalChatSection() {
   const [visibleLimit, setVisibleLimit] = useState(CHAT_PAGE_SIZE)
   const displayed = showArchived ? all : visible
   const empty = displayed.length === 0
-  const currentId = useAppStore((s) => {
-    if (!s.projectlessChatOpen || s.activeView !== 'terminal' || s.floatingWorkspacePanelOpen) {
-      return null
+  const currentId = useAppStoreFields(
+    [
+      'projectlessChatOpen',
+      'activeView',
+      'floatingWorkspacePanelOpen',
+      'unifiedTabsByWorktree',
+      'groupsByWorktree',
+      'layoutByWorktree',
+      'activeGroupIdByWorktree',
+      'tabsByWorktree',
+      'browserTabsByWorktree',
+      'openFiles'
+    ],
+    (s) => {
+      if (!s.projectlessChatOpen || s.activeView !== 'terminal' || s.floatingWorkspacePanelOpen) {
+        return null
+      }
+      const surface = resolveFloatingWorkspaceSurfaceModel(s)
+      return surface.kind === 'workspace'
+        ? s.groupsByWorktree[worktreeId]?.find((group) => group.id === surface.focusedGroupId)
+            ?.activeTabId
+        : null
     }
-    const surface = resolveFloatingWorkspaceSurfaceModel(s)
-    return surface.kind === 'workspace'
-      ? s.groupsByWorktree[worktreeId]?.find((group) => group.id === surface.focusedGroupId)
-          ?.activeTabId
-      : null
-  })
-  const collapsed = useAppStore((s) => s.collapsedGroups.has(PROJECTLESS_SECTION_KEY))
+  )
+  const collapsed = useAppStoreKey('collapsedGroups', (groups) =>
+    groups.has(PROJECTLESS_SECTION_KEY)
+  )
   const now = useNow(60_000, !collapsed && !empty)
   const title = t('projectlessChat.section', 'No project')
   const filterLabel = t('projectlessChat.filter', 'Filter chats')

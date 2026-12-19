@@ -1,6 +1,8 @@
 import type { BrowserWindow } from 'electron'
 import type {
+  InstallReadiness,
   LinuxPackageInstallInstructions,
+  QuitAndInstallAdmission,
   UpdateCheckOptions,
   UpdateStatus
 } from '../../shared/updater/update-status-types'
@@ -99,11 +101,18 @@ export function downloadUpdate(): void {
   updater.downloadUpdate()
 }
 
-export function quitAndInstall(): void {
+export function quitAndInstall(): QuitAndInstallAdmission {
   if (DISABLE_IN_APP_AUTO_UPDATE) {
-    return
+    return { accepted: false, reason: 'unsupported-install' }
   }
-  updater.quitAndInstall('manual')
+  return updater.quitAndInstall('manual')
+}
+
+export function getInstallReadiness(expectedVersion?: string): InstallReadiness {
+  if (DISABLE_IN_APP_AUTO_UPDATE) {
+    return { ok: false, reason: 'unsupported-install' }
+  }
+  return updater.getInstallReadiness(expectedVersion)
 }
 
 export function snoozeRequiredUpdate(): Promise<void> {

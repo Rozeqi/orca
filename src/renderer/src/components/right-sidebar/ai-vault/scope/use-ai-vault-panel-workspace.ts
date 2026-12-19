@@ -1,6 +1,6 @@
 import { useShallow } from '@/store/shallow'
 import { useAppStore } from '@/store/index'
-import { selectProjectlessChatView } from '@/components/floating-terminal/workspace/projectless-chat-view'
+import { useProjectlessChatVisible } from '@/components/floating-terminal/workspace/projectless-chat-view'
 import { useActiveRepo } from '@/store/repos/use-repository-catalog'
 import {
   useActiveWorktree,
@@ -17,7 +17,7 @@ const NO_ROWS: AiVaultPanelWorkspaceRows = { worktree: null, repo: null }
 export function useAiVaultPanelWorkspace(
   workspace: AiVaultPanelWorkspace | undefined
 ): AiVaultPanelWorkspaceRows & { workspaceId: string | null } {
-  const isProjectless = useAppStore(selectProjectlessChatView)
+  const isProjectless = useProjectlessChatVisible()
   const activeWorktreeId = useActiveWorktreeId()
   const activeWorktree = useActiveWorktree()
   const activeRepo = useActiveRepo()

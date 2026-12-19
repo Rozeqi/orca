@@ -6,7 +6,7 @@ import { structuredAgentSessionDraftScopeKey } from '@/components/native-chat/dr
 import { translate } from '@/i18n/i18n'
 import { recomputeOn } from '@/lib/recompute-on'
 import { getStructuredAgentSessionStatusFeed } from '@/runtime/native-chat/status/structured-agent-session-status-feed'
-import { useAppStore } from '@/store/index'
+import { useAppStoreEntry } from '@/store/use-app-store-keys'
 import { isProjectlessChatId } from '../../../../../shared/agent-session/identity/projectless-chat'
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import { FLOATING_TERMINAL_WORKTREE_ID as worktreeId } from '../../../../../shared/workspace/identity/floating-workspace-id'
@@ -227,7 +227,7 @@ export function useProjectlessHistory() {
     readDeletedRevision,
     readDeletedRevision
   )
-  const tabs = useAppStore((s) => s.unifiedTabsByWorktree[worktreeId])
+  const tabs = useAppStoreEntry('unifiedTabsByWorktree', worktreeId)
   const feed = getStructuredAgentSessionStatusFeed({ kind: 'local' })
   useEffect(() => feed.activate(), [feed])
   const readSaved = useMemo(() => createSavedProjectlessReader(feed), [feed])

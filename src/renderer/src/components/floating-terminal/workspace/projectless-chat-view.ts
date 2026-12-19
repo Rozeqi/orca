@@ -3,7 +3,7 @@ import { useLayoutEffect } from 'react'
 import { isProjectlessChatId } from '../../../../../shared/agent-session/identity/projectless-chat'
 import { FLOATING_TERMINAL_WORKTREE_ID } from '../../../../../shared/workspace/identity/floating-workspace-id'
 import { useAppStore } from '@/store/index'
-import type { AppState } from '@/store/types'
+import { useAppStoreKey, useAppStoreEntry, useAppStoreFields } from '@/store/use-app-store-keys'
 import type { Tab } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 
 export const PROJECTLESS_SECTION_KEY = 'projectless-chats'
@@ -12,26 +12,33 @@ export function isProjectlessTab(tab: Tab): boolean {
   return tab.contentType === 'agent-session' && isProjectlessChatId(tab.entityId)
 }
 
-export function hasProjectlessChats(state: AppState): boolean {
-  return state.unifiedTabsByWorktree[FLOATING_TERMINAL_WORKTREE_ID]?.some(isProjectlessTab) ?? false
+export function useHasProjectlessChats(): boolean {
+  return (
+    useAppStoreEntry('unifiedTabsByWorktree', FLOATING_TERMINAL_WORKTREE_ID)?.some(
+      isProjectlessTab
+    ) ?? false
+  )
 }
 
 export function leaveProjectlessChats(): void {
   useAppStore.setState({ projectlessChatOpen: false })
 }
 
-export function selectProjectlessChatView(state: AppState): boolean {
-  return (
-    state.projectlessChatOpen &&
-    state.activeView === 'terminal' &&
-    !state.floatingWorkspacePanelOpen &&
-    hasProjectlessChats(state)
+export function useProjectlessChatVisible(): boolean {
+  const hasChats = useHasProjectlessChats()
+  return useAppStoreFields(
+    ['projectlessChatOpen', 'activeView', 'floatingWorkspacePanelOpen'],
+    (state) =>
+      state.projectlessChatOpen &&
+      state.activeView === 'terminal' &&
+      !state.floatingWorkspacePanelOpen &&
+      hasChats
   )
 }
 
 export function useProjectlessChatView(): boolean {
-  const open = useAppStore((s) => s.projectlessChatOpen)
-  const visible = useAppStore(selectProjectlessChatView)
+  const open = useAppStoreKey('projectlessChatOpen')
+  const visible = useProjectlessChatVisible()
   useLayoutEffect(() => {
     if (open && !visible) {
       leaveProjectlessChats()
