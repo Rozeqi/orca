@@ -68,9 +68,12 @@ export async function saveProjectlessTurn(
   try {
     await writeFile(file, markdown, { flag: 'wx', mode: 0o600 })
   } catch (error) {
-    if (
-      !(typeof error === 'object' && error !== null && 'code' in error && error.code === 'EEXIST')
-    ) {
+    if (!(
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === 'EEXIST'
+    )) {
       throw error
     }
   }
