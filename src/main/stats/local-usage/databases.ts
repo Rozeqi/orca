@@ -109,6 +109,7 @@ const known: Record<number, string> = {
   1532: 'gemini-4-neon',
   1533: 'gemini-4-neon',
   1537: 'gemini-pro-orchestrator-neon',
+  1556: 'gemini-4-helium',
   1667: 'gemini-pro-orchestrator',
   1669: 'gemini-4-hydrogen-orchestrator',
   1681: 'gemini-pro-orchestrator-argon'

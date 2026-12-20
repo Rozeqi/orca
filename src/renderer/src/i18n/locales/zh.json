@@ -15,6 +15,13 @@
     "note": "仅按可见回复文字估算，不含输入和隐藏的推理内容。",
     "average": "按整轮耗时计算平均输出速度，包含工具调用时间。"
   },
+  "sidebarPins": {
+    "pinProject": "置顶项目",
+    "unpinProject": "取消置顶项目",
+    "pinChat": "置顶会话",
+    "unpinChat": "取消置顶会话",
+    "failed": "无法保存侧边栏置顶状态。"
+  },
   "projectlessChat": {
     "archive": "归档对话",
     "restore": "恢复对话",

@@ -23,7 +23,8 @@ import {
 import { createHostScopedRepoOf } from '../../../../../../shared/sidebar-list/feed/sidebar-feed-index'
 import { createSidebarPRGroupReader } from '../grouping/pr-group-key'
 import { useEffectiveCollapsedGroups } from './use-collapsed-groups'
-import type { Row } from '../../../../../../shared/sidebar-list/row-types'
+import { projectPins } from '../../sidebar-pins'
+import { orderPinnedProjects } from './pinned-project-rows'
 import type { SectionRowsArgs } from './sidebar-list-model'
 import { getLogicalRepoOrderRankById } from '../../../../../../shared/sidebar-list/sections/project-section-order'
 import { useEmptyProjectPlaceholderRepoIds } from './use-empty-project-placeholders'
@@ -243,9 +244,10 @@ export function useSidebarSectionRows(args: SectionRowsArgs) {
         : effectiveCollapsedGroups,
     [effectiveCollapsedGroups, hostScopedGroups, hostSectionsMayDraw]
   )
-  const rows: Row[] = useMemo(
-    () => rowPlan.render(rowCollapsedGroups),
-    [rowPlan, rowCollapsedGroups]
+  const pinnedProjects = projectPins.usePins()
+  const rows = useMemo(
+    () => orderPinnedProjects(rowPlan.render(rowCollapsedGroups), pinnedProjects),
+    [rowPlan, rowCollapsedGroups, pinnedProjects]
   )
   const orderedHostOptions = useMemo(
     () => orderHostSectionOptions(hostOptions, workspaceHostOrder),

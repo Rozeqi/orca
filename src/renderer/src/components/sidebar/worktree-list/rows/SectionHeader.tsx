@@ -3,6 +3,7 @@ import {
   getRootProjectHeaderOccurrenceKey
 } from '../drag/root-project-header-drop'
 import React from 'react'
+import { SidebarPinButton, SidebarPinMark } from '../../SidebarPin'
 import { Folder } from 'lucide-react'
 import { ProjectHeaderHostLabel, ProjectHeaderHostTooltip } from './ProjectHeaderHostLabel'
 import type { VirtualItem } from '@tanstack/react-virtual'
@@ -338,6 +339,7 @@ export function renderWorktreeSectionHeaderRow(
                   <div className={cn('min-w-0 truncate text-[13px] leading-4', headerTitleTone)}>
                     {label}
                   </div>
+                  {isProjectHeader ? <SidebarPinMark project={row.key} /> : null}
                   {isPinnedHeader ? collapseAffordance : null}
                   {hostContext ? <ProjectHeaderHostLabel context={hostContext} /> : null}
                   <RepoForkIndicator upstream={row.repo?.upstream} />
@@ -356,6 +358,7 @@ export function renderWorktreeSectionHeaderRow(
             {isPinnedHeader ? null : (
               <ProjectHeaderActions>
                 {collapseAffordance}
+                {isProjectHeader ? <SidebarPinButton project={row.key} /> : null}
 
                 {isProjectGroupHeader && !row.repo && projectGroupIdForHeader ? (
                   <ProjectGroupHeaderMenu

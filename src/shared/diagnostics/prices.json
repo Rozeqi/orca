@@ -4213,5 +4213,98 @@
       "write": 1.5e-7,
       "hour": 1.5e-7
     }
+  ],
+  "gemini-helium": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.0000015,
+      "output": 0.0000075,
+      "read": 7.5e-8,
+      "write": 0.0000015,
+      "hour": 0.0000015
+    },
+    {
+      "threshold": 0,
+      "speed": "fast",
+      "input": 0.0000027,
+      "output": 0.0000135,
+      "read": 1.35e-7,
+      "write": 0.0000027,
+      "hour": 0.0000027
+    }
+  ],
+  "kimi-k3": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000003,
+      "output": 0.000015,
+      "read": 3e-7,
+      "write": 0.000003,
+      "hour": 0.000006
+    }
+  ],
+  "kimi-k3.1-pro": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.00001,
+      "read": 2e-7,
+      "write": 0.000002,
+      "hour": 0.000004
+    }
+  ],
+  "kimi-k3.1-pro-highspeed": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.00002,
+      "read": 2e-7,
+      "write": 0.000004,
+      "hour": 0.000008
+    }
+  ],
+  "grok-4.6": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000006,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000012,
+      "read": 0.000001,
+      "write": 0.000004,
+      "hour": 0.000004
+    }
+  ],
+  "grok-4.7": [
+    {
+      "threshold": 0,
+      "speed": "standard",
+      "input": 0.000002,
+      "output": 0.000006,
+      "read": 5e-7,
+      "write": 0.000002,
+      "hour": 0.000002
+    },
+    {
+      "threshold": 200000,
+      "speed": "standard",
+      "input": 0.000004,
+      "output": 0.000012,
+      "read": 0.000001,
+      "write": 0.000004,
+      "hour": 0.000004
+    }
   ]
 }

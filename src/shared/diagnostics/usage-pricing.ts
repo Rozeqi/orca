@@ -39,8 +39,24 @@ function antigravityRateModel(name: string): string {
   return base === 'gemini-3-flash' ? 'gemini-3-flash-preview' : base
 }
 
+function modelAlias(base: string): string {
+  const normalized = base.replace(/\s*\(([^)]*)\)$/, '-$1').replace(/\s+/g, '-')
+  if (
+    /^(?:gemini-(?:4-)?)?helium(?:[-:](?:eap|none|minimal|low|medium|high|xhigh|max|tiered|thinking|agent|orchestrator))*$/.test(
+      normalized
+    )
+  ) {
+    return 'gemini-helium'
+  }
+  if (/^grok-4\.[67]-latest$/.test(base)) {
+    return base.slice(0, -7)
+  }
+  return base === 'gemini-3.1-pro' ? 'gemini-3.1-pro-preview' : base
+}
+
 function lookup(e: PricedUsage) {
-  const name = e.model.trim().toLowerCase().split('/').pop()?.split('[')[0] ?? ''
+  const qualified = e.model.trim().toLowerCase().split('[')[0]
+  const name = qualified.split('/').pop() ?? ''
   const base =
     e.provider === 'antigravity'
       ? antigravityRateModel(name)
@@ -48,8 +64,10 @@ function lookup(e: PricedUsage) {
           /-(extra-low|low|medium|high|tiered|control|thinking|agent|orchestrator|trial|n|r)$/,
           ''
         )
-  const alias = base === 'gemini-3.1-pro' ? 'gemini-3.1-pro-preview' : base
-  const rates = [name, alias, base.replace(/-\d{8}$/, '')].find((k) => Object.hasOwn(prices, k))
+  const alias = modelAlias(base)
+  const rates = [qualified, name, alias, base.replace(/-\d{8}$/, '')].find((k) =>
+    Object.hasOwn(prices, k)
+  )
   if (!rates) {
     return
   }
@@ -57,7 +75,8 @@ function lookup(e: PricedUsage) {
   const matches = prices[rates]
     .filter((r) => !r.threshold || prompt > r.threshold)
     .sort((a, b) => b.threshold - a.threshold)
-  return matches.find((r) => r.speed === e.speed) ?? matches.find((r) => r.speed === 'standard')
+  const speed = e.speed === 'priority' ? 'fast' : e.speed
+  return matches.find((r) => r.speed === speed) ?? matches.find((r) => r.speed === 'standard')
 }
 
 export function estimateUsage(e: PricedUsage) {

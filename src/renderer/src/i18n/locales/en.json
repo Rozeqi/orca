@@ -15,6 +15,13 @@
     "note": "Estimated from the visible reply only.",
     "average": "Output tokens per second over the entire turn, including tool calls."
   },
+  "sidebarPins": {
+    "pinProject": "Pin project",
+    "unpinProject": "Unpin project",
+    "pinChat": "Pin chat",
+    "unpinChat": "Unpin chat",
+    "failed": "Could not save sidebar pins."
+  },
   "projectlessChat": {
     "archive": "Archive chat",
     "restore": "Restore chat",

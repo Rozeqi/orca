@@ -20,7 +20,7 @@ async function fingerprint(path: string, provider: LocalProvider): Promise<Finge
   let modified = Number(info.mtimeMs)
   const stamp = [identity, info.size, info.mtimeNs, info.ctimeNs]
   if (provider === 'antigravity') {
-    stamp.push('agy-v2')
+    stamp.push('agy-v3')
   }
   if (provider === 'antigravity' || provider === 'opencode') {
     try {

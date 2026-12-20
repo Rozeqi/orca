@@ -1,6 +1,6 @@
 # Orca 个人版功能清单
 
-适用于 Windows 桌面端，按 `QIzerofreeze/orca` 的 `2197de1ca0` 核对。编号方便选功能。下表记录源码行为和建议，未修改任何偏好，也未逐项运行测试。旧配置、主机能力和团队策略可能影响实际可见项。
+适用于 Windows 桌面端，按 `Rozeqi/orca` 的 `2197de1ca0` 核对。编号方便选功能。下表记录源码行为和建议，未修改任何偏好，也未逐项运行测试。旧配置、主机能力和团队策略可能影响实际可见项。
 
 ## 先试原版已有的选项
 
@@ -69,6 +69,14 @@
 示例选择：隐藏 01、02，08 只显示 Codex 和 Claude Code，保留 25，26 仅隐藏新建连接入口。该示例不会自动生效。
 
 ## 本地定制功能
+
+### 侧栏置顶
+
+按项目分组时，悬停项目或项目组标题，点击图钉即可在同级列表置顶，子项随标题移动。无项目会话也可在行尾置顶。再次点击取消。多个置顶项目沿用当前项目排序，置顶会话按最近活动排序。置顶状态保存在当前客户端，归档会话仍遵循归档筛选，删除会话时清除置顶。
+
+### 离线计价更新（2026-12-20）
+
+统计面板和每轮费用共用[离线价表](../../src/shared/diagnostics/prices.json)。按 [Google 标准价](https://ai.google.dev/gemini-api/docs/pricing#gemini-helium)，Gemini Helium 每百万 Token 输入、输出、缓存读取分别为 1.50、7.50、0.075 美元。兼容 `gemini-4-helium`、推理档位后缀和 Antigravity 编号 `1556`。另按 [LiteLLM 价表](https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json) 补充 Kimi K3、K3.1 Pro、K3.1 Pro Highspeed 和 Grok 4.6、4.7。价格为估算，统计面板优先采用日志中记录的实际费用。
 
 「设置 → 统计和使用情况」在本机桌面端只显示新版「用量」，不加载旧概览、单个 Agent 统计页和 Orca 统计卡片。远程主机和没有本机扫描接口的客户端保留原版页面。要恢复原版，移除 [StatsPane](../../src/renderer/src/components/stats/StatsPane.tsx) 中的 UsageDashboard 分支和对应导入即可。
 

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react'
+import { chatPins } from '../sidebar-pins'
 import { toast } from 'sonner'
 import { isProjectlessTab } from '@/components/floating-terminal/workspace/projectless-chat-view'
 import { readNativeChatComposerDraft } from '@/components/native-chat/drafts/native-chat-composer-draft-store'
@@ -120,6 +121,7 @@ export function noteDeletedProjectlessChat(sessionId: string): void {
   if (!isProjectlessChatId(sessionId)) {
     return
   }
+  chatPins.set(sessionId, false)
   let changed = !deletedIds.has(sessionId)
   if (changed) {
     deletedIds.add(sessionId)
@@ -221,6 +223,7 @@ function createSavedProjectlessReader(
 }
 
 export function useProjectlessHistory() {
+  const pinned = chatPins.usePins()
   const archive = useProjectlessArchiveIds()
   const deletedVersion = useSyncExternalStore(
     subscribeDeleted,
@@ -260,7 +263,11 @@ export function useProjectlessHistory() {
         }
         const ordered = [...byId.values()]
           .map((chat) => ({ ...chat, archived: archive.has(chat.sessionId) }))
-          .sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
+          .sort(
+            (a, b) =>
+              Number(pinned.has(b.sessionId)) - Number(pinned.has(a.sessionId)) ||
+              (b.updatedAt ?? 0) - (a.updatedAt ?? 0)
+          )
         const visible: ProjectlessChat[] = []
         const archived: ProjectlessChat[] = []
         for (const chat of ordered) {
@@ -269,7 +276,7 @@ export function useProjectlessHistory() {
         }
         return { all: ordered, visible, archived }
       }),
-    [archive, deletedVersion, saved, tabs]
+    [archive, deletedVersion, pinned, saved, tabs]
   )
 
   return { ...chats, setArchived: setProjectlessChatArchived }

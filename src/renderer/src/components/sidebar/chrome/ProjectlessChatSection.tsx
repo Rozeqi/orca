@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Archive, ArchiveRestore, X } from 'lucide-react'
+import { SidebarPinButton, SidebarPinMark } from '../SidebarPin'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -164,6 +165,7 @@ function ChatRow({
       >
         <AgentTypeIcon agentType={agent} className={cn('shrink-0', archived && 'opacity-55')} />
         <span className={cn('truncate', archived && 'text-muted-foreground/60')}>{title}</span>
+        <SidebarPinMark chat={sessionId} />
       </button>
       {elapsedLabel ? (
         <span
@@ -177,6 +179,7 @@ function ChatRow({
         data-projectless-actions=""
         className="flex shrink-0 items-center gap-0.5 pr-1 can-hover:pointer-events-none can-hover:max-w-0 can-hover:overflow-hidden can-hover:pr-0 can-hover:opacity-0 group-hover/chat:pointer-events-auto group-hover/chat:max-w-none group-hover/chat:overflow-visible group-hover/chat:pr-1 group-hover/chat:opacity-100 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:max-w-none has-[:focus-visible]:overflow-visible has-[:focus-visible]:pr-1 has-[:focus-visible]:opacity-100"
       >
+        <SidebarPinButton chat={sessionId} disabled={busy} />
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
